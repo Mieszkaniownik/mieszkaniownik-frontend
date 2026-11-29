@@ -12,8 +12,7 @@ frontend:
 
   env:
     NODE_ENV: development
-    VITE_API_URL: "https://api.mieszkaniownik.wsparcie.dev"
-    VITE_GOOGLE_MAPS_API_KEY: "${VITE_GOOGLE_MAPS_API_KEY}"
+    VITE_API_URL: "https://mieszkaniownik.ksztabert.eu"
     VITE_ENABLE_DEBUG: "true"
     VITE_LOG_LEVEL: "debug"
 
@@ -27,7 +26,7 @@ frontend:
 
 config:
   api:
-    baseUrl: "https://api.mieszkaniownik.wsparcie.dev"
+    baseUrl: "https://mieszkaniownik.ksztabert.eu"
     timeout: 10000
   features:
     enableAnalytics: true
@@ -41,7 +40,7 @@ ingress:
     cert-manager.io/cluster-issuer: "letsencrypt-prod"
     nginx.ingress.kubernetes.io/ssl-redirect: "true"
   hosts:
-    - host: mieszkaniownik.wsparcie.dev
+    - host: mieszkaniownik.ksztabert.eu
       paths:
         - path: /
           pathType: Prefix
@@ -49,7 +48,7 @@ ingress:
   tls:
     - secretName: mieszkaniownik-dev-tls
       hosts:
-        - mieszkaniownik.wsparcie.dev
+        - mieszkaniownik.ksztabert.eu
 
 autoscaling:
   enabled: true

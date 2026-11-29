@@ -34,8 +34,8 @@ echo -e "${YELLOW}Please provide the following information:${NC}"
 echo ""
 
 read -p "GCP Project ID: " PROJECT_ID
-read -p "Domain [mieszkaniownik.wsparcie.dev]: " DOMAIN
-DOMAIN=${DOMAIN:-mieszkaniownik.wsparcie.dev}
+read -p "Domain [mieszkaniownik.ksztabert.eu]: " DOMAIN
+DOMAIN=${DOMAIN:-mieszkaniownik.ksztabert.eu}
 read -p "Environment (production/development) [production]: " ENVIRONMENT
 ENVIRONMENT=${ENVIRONMENT:-production}
 

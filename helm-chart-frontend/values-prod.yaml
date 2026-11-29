@@ -15,8 +15,7 @@ frontend:
 
   env:
     NODE_ENV: production
-    VITE_API_URL: "https://api.mieszkaniownik.wsparcie.dev"
-    VITE_GOOGLE_MAPS_API_KEY: "${VITE_GOOGLE_MAPS_API_KEY}"
+    VITE_API_URL: "https://mieszkaniownik.ksztabert.eu"
     VITE_ENABLE_DEBUG: "false"
     VITE_LOG_LEVEL: "error"
 
@@ -30,7 +29,7 @@ frontend:
 
 config:
   api:
-    baseUrl: "https://api.mieszkaniownik.wsparcie.dev"
+    baseUrl: "https://mieszkaniownik.ksztabert.eu"
     timeout: 30000
   features:
     enableAnalytics: true
@@ -48,7 +47,7 @@ ingress:
     kubernetes.io/ingress.allow-http: "true"
     cloud.google.com/neg: '{"ingress": true}'
   hosts:
-    - host: mieszkaniownik.wsparcie.dev
+    - host: mieszkaniownik.ksztabert.eu
       paths:
         - path: /
           pathType: Prefix

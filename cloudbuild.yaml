@@ -22,12 +22,9 @@ steps:
         set -e
         echo "Fetching secrets..."
         VITE_API_BASE_URL=$$(gcloud secrets versions access latest --secret=vite-api-url-prod --project=$PROJECT_ID)
-        VITE_GOOGLE_MAPS_API_KEY=$$(gcloud secrets versions access latest --secret=google-maps-api-key-prod --project=$PROJECT_ID)
         echo "VITE_API_BASE_URL=$$VITE_API_BASE_URL" > /workspace/.env.build
-        echo "VITE_GOOGLE_MAPS_API_KEY=$$VITE_GOOGLE_MAPS_API_KEY" >> /workspace/.env.build
         echo "Secrets retrieved successfully"
         echo "API URL: $$VITE_API_BASE_URL"
-        echo "Maps API Key (first 20 chars): $${VITE_GOOGLE_MAPS_API_KEY:0:20}..."
 
   - name: "gcr.io/cloud-builders/docker"
     id: "build-image"
@@ -38,13 +35,11 @@ steps:
         set -e
         source /workspace/.env.build
         echo "Building with VITE_API_BASE_URL=$$VITE_API_BASE_URL"
-        echo "Building with VITE_GOOGLE_MAPS_API_KEY (first 20 chars)=$${VITE_GOOGLE_MAPS_API_KEY:0:20}..."
         docker build \
           --tag=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:$SHORT_SHA \
           --tag=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:latest \
           --tag=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:${BRANCH_NAME}-latest \
           --build-arg=VITE_API_BASE_URL=$$VITE_API_BASE_URL \
-          --build-arg=VITE_GOOGLE_MAPS_API_KEY=$$VITE_GOOGLE_MAPS_API_KEY \
           --build-arg=NODE_ENV=production \
           --cache-from=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:latest \
           .
@@ -94,7 +89,7 @@ steps:
         ls -la
         echo "Looking for helm-chart-frontend:"
         ls -la helm-chart-frontend/ || echo "helm-chart-frontend not found!"
-        
+
         helm upgrade --install ${_HELM_RELEASE} /workspace/helm-chart-frontend \
           --namespace=${_NAMESPACE} \
           --create-namespace \

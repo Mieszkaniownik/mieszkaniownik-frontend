@@ -14,8 +14,7 @@ steps:
       - "build"
       - "--tag=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:$SHORT_SHA"
       - "--tag=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:latest"
-      - "--build-arg=VITE_API_BASE_URL=https://api.mieszkaniownik.wsparcie.dev"
-      - "--build-arg=VITE_GOOGLE_MAPS_API_KEY=AIzaSyCZNUevcLWeWrJ5dXe9IIHxWNu4XrWmGFU"
+      - "--build-arg=VITE_API_BASE_URL=https://mieszkaniownik.ksztabert.eu"
       - "--cache-from=${_ARTIFACT_REGISTRY}/$PROJECT_ID/${_REPOSITORY}/${_IMAGE_NAME}:latest"
       - "."
 

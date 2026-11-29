@@ -1,11 +1,7 @@
 name: Deploy to Production
 
 on:
-  push:
-    branches:
-      - main
-    tags:
-      - "v*"
+  # Disabled: the old GKE production deploy. Production runs on Coolify through the deploy repo. Manual run only.
   workflow_dispatch:
 
 env:
