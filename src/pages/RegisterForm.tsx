@@ -257,6 +257,14 @@ function RegisterForm() {
             </form>
           )}
 
+          <p className="w-full text-sm text-gray-500">
+            Rejestrując się, potwierdzasz, że znasz{" "}
+            <Link to="/privacy" className="underline-offset-4 hover:underline">
+              politykę prywatności
+            </Link>
+            .
+          </p>
+
           <p className="w-full text-right text-sm text-gray-500">
             Już masz konto?{" "}
             <Link
