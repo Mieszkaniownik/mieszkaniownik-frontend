@@ -33,7 +33,7 @@ gsutil ls -l gs://${CDN_BUCKET}/ | grep -v TOTAL | tail -n +11 | awk '{print $3}
 done
 
 echo -e "${YELLOW}Warming up cache...${NC}"
-FRONTEND_URL=${FRONTEND_URL:-"https://mieszkaniownik.wsparcie.dev"}
+FRONTEND_URL=${FRONTEND_URL:-"https://mieszkaniownik.ksztabert.eu"}
 curl -s -o /dev/null -w "%{http_code}" ${FRONTEND_URL}/ || true
 curl -s -o /dev/null -w "%{http_code}" ${FRONTEND_URL}/manifest.json || true
 

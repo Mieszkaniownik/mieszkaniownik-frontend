@@ -32,7 +32,7 @@ spec:
                       name: gcp-credentials
                       key: project-id
                 - name: FRONTEND_URL
-                  value: "https://mieszkaniownik.wsparcie.dev"
+                  value: "https://mieszkaniownik.ksztabert.eu"
               command:
                 - /bin/sh
                 - -c
@@ -101,7 +101,7 @@ data:
 
               # Warm up cache
               echo "Warming up cache..."
-              FRONTEND_URL=${FRONTEND_URL:-"https://mieszkaniownik.wsparcie.dev"}
+              FRONTEND_URL=${FRONTEND_URL:-"https://mieszkaniownik.ksztabert.eu"}
               curl -s -o /dev/null ${FRONTEND_URL}/ || true    echo "Cache synchronization completed!"
 
 ---
@@ -139,7 +139,7 @@ spec:
                       name: gcp-credentials
                       key: project-id
                 - name: FRONTEND_URL
-                  value: "https://mieszkaniownik.wsparcie.dev"
+                  value: "https://mieszkaniownik.ksztabert.eu"
               command:
                 - /bin/sh
                 - -c
