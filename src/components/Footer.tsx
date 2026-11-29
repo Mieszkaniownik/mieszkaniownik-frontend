@@ -1,4 +1,4 @@
-import { BotIcon, HomeIcon, MailIcon, MessageCircleIcon } from "lucide-react";
+import { BotIcon, HomeIcon, MailIcon, MessageCircleIcon, ShieldIcon } from "lucide-react";
 
 function Footer() {
   return (
@@ -37,6 +37,13 @@ function Footer() {
               >
                 <MailIcon size={16} />
                 Kontakt Email
+              </a>
+              <a
+                href="/privacy"
+                className="flex items-center gap-2 underline-offset-4 transition-colors hover:text-gray-300 hover:underline"
+              >
+                <ShieldIcon size={16} />
+                Polityka prywatności
               </a>
               <a
                 href="https://discord.com/oauth2/authorize?client_id=1422117898389819532&scope=bot&permissions=268435456"

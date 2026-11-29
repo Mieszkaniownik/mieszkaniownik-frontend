@@ -17,6 +17,7 @@ import LoginForm from "./pages/LoginForm";
 import MatchDetailPage from "./pages/MatchDetailPage";
 import MatchesPage from "./pages/MatchesPage";
 import NotFoundPage from "./pages/NotFoundPage";
+import PrivacyPage from "./pages/PrivacyPage";
 import ProfilePage from "./pages/ProfilePage";
 import RegisterForm from "./pages/RegisterForm";
 import VerifyEmailPage from "./pages/VerifyEmailPage";
@@ -30,6 +31,7 @@ function App() {
         <UserProvider>
           <Routes>
             <Route path="/" element={<HomePage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/login" element={<LoginForm />} />
             <Route path="/register" element={<RegisterForm />} />
             <Route path="/verify-email" element={<VerifyEmailPage />} />
