@@ -51,7 +51,7 @@ function AdminAudit() {
               <td className="py-2">{entry.actorEmail}</td>
               <td className="py-2 font-medium">{entry.action}</td>
               <td className="py-2 text-xs text-gray-600">
-                {entry.payload ? JSON.stringify(entry.payload) : "—"}
+                {entry.payload ? JSON.stringify(entry.payload) : "-"}
               </td>
             </tr>
           ))}

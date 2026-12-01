@@ -13,8 +13,7 @@ function Footer() {
               <h3 className="text-xl font-bold">MIESZKANIOWNIK</h3>
             </div>
             <p className="text-sm text-gray-300">
-              Twój klucz do studenckiego mieszkania. Znajdź wymarzone mieszkanie
-              szybciej niż kiedykolwiek.
+              Powiadomienia o nowych ogłoszeniach mieszkań dla studentów.
             </p>
           </div>
 
@@ -57,6 +56,9 @@ function Footer() {
             </div>
           </div>
         </div>
+        <p className="text-xs text-gray-400">
+          Wersja beta. Projekt studencki i hobbystyczny, bez gwarancji dostępności i ciągłości działania. Dane mogą zostać usunięte, a funkcje zmienione bez uprzedzenia.
+        </p>
       </div>
     </footer>
   );
