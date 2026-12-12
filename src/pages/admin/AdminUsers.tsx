@@ -105,7 +105,7 @@ function AdminUsers() {
               {data.users.map((user) => (
                 <tr key={user.id} className="border-b last:border-0">
                   <td className="py-2">{user.email}</td>
-                  <td className="py-2">{user.username ?? "—"}</td>
+                  <td className="py-2">{user.username ?? "-"}</td>
                   <td className="py-2">{user.active ? "tak" : "nie"}</td>
                   <td className="py-2">
                     <select

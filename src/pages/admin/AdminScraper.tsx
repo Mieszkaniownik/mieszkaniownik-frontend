@@ -219,7 +219,7 @@ function AdminScraper() {
 
       <div className="bg-white p-6 shadow">
         <h2 className="mb-4 text-lg font-bold text-blue-950">
-          Otodom – logowanie
+          Otodom, logowanie
         </h2>
         {otodom ? (
           <div className="flex flex-col gap-3 text-sm">

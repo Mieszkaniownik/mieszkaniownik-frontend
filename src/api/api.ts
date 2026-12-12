@@ -203,7 +203,7 @@ export async function editUser(
         alert("Obecne hasło jest nieprawidłowe");
       } else if (error.status === 400 && "currentPassword" in body) {
         alert(
-          "Nowe hasło musi mieć 12–72 znaków, wielką literę, cyfrę i znak specjalny",
+          "Nowe hasło musi mieć 12-72 znaków, wielką literę, cyfrę i znak specjalny",
         );
       } else if (error.status === 400) {
         alert("Złe dane lub walidacja nie powiodła się");
